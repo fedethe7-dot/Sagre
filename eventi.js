@@ -85,7 +85,7 @@ const EVENTI = [
 ['pd-friularo','Festa del Vin Friularo','Bagnoli di Sopra','PD','S',{w:[11,3,0,0]},'Il vino Friularo di Bagnoli.','15 nov 2026'],
 ['pd-martino-piazzola','Antica Fiera di San Martino','Piazzola sul Brenta','PD','M',{d:[11,7,9]},'Fiera con giostre, banchi e stand attorno all\'11 novembre.','7–15 nov 2026'],
 ['pd-martino-piove','Fiera Franca di San Martino','Piove di Sacco','PD','M',{d:[11,11,1],x:1},'Fiera franca l\'11 novembre, la fiera ordinaria la domenica prima.','11 novembre'],
-['pd-andrea-tombolo','Festa di Sant\'Andrea','Tombolo','PD','S',{d:[11,18,16]},'Lesso misto, su tre weekend. Si prenota.','fine nov–inizio dic'],
+['pd-andrea-tombolo','Festa di Sant\'Andrea','Tombolo','PD','S',{d:[11,28,16]},'Lesso misto, su tre weekend. Si prenota.','28 nov–13 dic 2026'],
 ['pd-gallina','Fiera della Gallina di Polverara','Polverara','PD','M',{d:[11,28,11]},'La gallina di Polverara, razza antica col ciuffo.','28 nov–8 dic 2026'],
 ['pd-renga','Festa dea Renga','Codiverno, Vigonza','PD','S',{d:[11,28,11]},'Aringa (renga) e polenta.','28 nov–8 dic 2026'],
 ['pd-antiquariato-prato','Mercato dell\'Antiquariato in Prato','Prato della Valle, Padova','PD','M',{mo:3,x:1},'Antiquariato e collezionismo in Prato della Valle.','ogni terza domenica'],
@@ -103,7 +103,7 @@ const EVENTI = [
 ['pd-zafferano-monselice','Festa dello zafferano dei Colli Euganei','Monselice','PD','F',{d:[10,31,1]},'Alla scoperta della storia dello zafferano dei Colli Euganei.','31 ott 2026'],
 
 /* ---------------- VENEZIA ---------------- */
-['ve-carnevale','Carnevale di Venezia','Venezia','VE','G',{e:[-58,12],q:'le due settimane prima del Martedì Grasso'},'Maschere, Volo dell\'Angelo e feste in tutta la città.','ogni anno, data legata alla Pasqua'],
+['ve-carnevale','Carnevale di Venezia','Venezia','VE','G',{e:[-64,18],q:'le due settimane e mezzo fino al Martedì Grasso'},'Maschere, Volo dell\'Angelo e feste in tutta la città.','23 gen–9 feb 2027'],
 ['ve-sanmarco','Festa di San Marco e del Bòcolo','Venezia','VE','F',{d:[4,25,1],x:1},'Il 25 aprile si regala un bòcolo (bocciolo di rosa) alle donne amate.','25 aprile'],
 ['ve-sensa','Festa della Sensa','Venezia','VE','F',{e:[42,1],q:'la domenica dopo l\'Ascensione'},'Lo Sposalizio del Mare e la regata della Sensa.','domenica dopo l\'Ascensione'],
 ['ve-vogalonga','Vogalonga','Venezia','VE','G',{e:[49,1],q:'la domenica di Pentecoste'},'Migliaia di barche a remi in giro per la laguna.','Pentecoste'],
@@ -136,6 +136,9 @@ const EVENTI = [
 ['ve-ape-farsetti-pri','Aperitivo in Villa (primavera)','Villa Farsetti, Santa Maria di Sala','VE','F',{w:[4,2,0,0]},'Domenica di musica e aperitivo nel parco della villa, dal pomeriggio a mezzanotte. Si alterna con la Rocca di Noale.','12 apr 2026'],
 ['ve-ape-farsetti-aut','Aperitivo in Villa (autunno)','Villa Farsetti, Santa Maria di Sala','VE','F',{w:[10,3,0,0]},'Domenica di musica e aperitivo nel parco della villa, dal pomeriggio a mezzanotte. Si alterna con la Rocca di Noale.','18 ott 2026'],
 ['ve-ape-rocca','Aperitivo in Rocca','Noale','VE','F',{w:[4,-1,0,0]},'Domenica di musica e aperitivo nei giardini della Rocca dei Tempesta, con mercatino dal mattino. Dagli organizzatori di Aperitivo in Villa.','28 apr 2024'],
+['ve-radicchio-martellago','Mostra del Radicchio Rosso Tardivo','Martellago','VE','S',{d:[11,26,18]},'Radicchio tardivo in cucina agli impianti sportivi di via Trento, con musica dal vivo e mercatini.','26 nov–13 dic 2026 (39ª ed.)'],
+['ve-sand-nativity','Jesolo Sand Nativity','Jesolo','VE','G',{d:[11,28,72],q:'da fine novembre a inizio febbraio'},'Presepe di grandi sculture di sabbia in piazza Brescia, a ingresso libero con offerta.','28 nov 2026–7 feb 2027 (24ª ed.)'],
+['ve-befane-regata','Regata delle Befane','Canal Grande, Venezia','VE','F',{d:[1,6,1],x:1},'La mattina dell\'Epifania i vogatori vestiti da Befana gareggiano in Canal Grande.','6 gen 2026 (45ª ed.)'],
 
 /* ---------------- VICENZA ---------------- */
 ['vi-soco','Antica Fiera del Soco','Grisignano di Zocco','VI','M',{w:[9,2,2,3]},'Una delle fiere più antiche e grandi del Veneto: bancarelle, bestiame, giostre e stand.','11–16 set 2026'],
@@ -162,6 +165,8 @@ const EVENTI = [
 ['vi-rallyschio','Rally Città di Schio','Schio','VI','A',{w:[9,2,1,0]},'Rally della Coppa Rally di Zona.','13 set 2026'],
 ['vi-rallybassano','Rally Città di Bassano','Bassano del Grappa','VI','A',{w:[10,2,2,0]},'Il "Mundialito del Nordest", con anche il Rally Storico. Arrivo in piazza Libertà.','9–11 ott 2026 (43ª ed.)'],
 ['vi-bassano-scambio','Mostra scambio e fiera dei motori','Bassano Expo, Cassola','VI','A',{w:[11,3,1,0]},'Ricambi d\'auto e moto storiche, bici, modellismo ed editoria.','novembre 2026 (20ª ed.)'],
+['vi-natale-bassano','Mercatino di Natale di Bassano','Bassano del Grappa','VI','M',{d:[11,21,47],q:'da fine novembre all\'Epifania'},'Casette nelle piazze del centro, villaggio di Babbo Natale al castello e pista di pattinaggio.','21 nov 2026–6 gen 2027 (30ª ed.)'],
+['vi-natale-asiago','Giardini di Natale di Asiago','Asiago','VI','M',{d:[11,7,61],q:'weekend di novembre, poi tutti i giorni da inizio dicembre all\'Epifania'},'Mercatini di Natale sull\'Altopiano dei Sette Comuni.','7 nov 2026–6 gen 2027'],
 
 /* ---------------- TREVISO ---------------- */
 ['tv-spiedo','Spiedo Gigante','Pieve di Soligo','TV','S',{w:[9,-1,1,14]},'Lo spiedo più lungo d\'Italia, su tre weekend.','28 set–13 ott 2024'],
@@ -199,7 +204,7 @@ const EVENTI = [
 ['vr-soave','Festa dell\'Uva','Soave','VR','S',{w:[9,3]},'Una delle feste dell\'uva più antiche d\'Italia, sotto il castello.','terzo weekend di settembre'],
 ['vr-bardolino','Festa dell\'Uva e del Vino','Bardolino','VR','S',{w:[10,1,4,0]},'Bardolino e Chiaretto sul lungolago.','primo weekend di ottobre'],
 ['vr-riso','Fiera del Riso','Isola della Scala','VR','S',{w:[9,3,3,23]},'Risotto all\'isolana e riso Vialone Nano IGP.','17 set–13 ott 2026'],
-['vr-natale','Mercatino di Natale','Piazza dei Signori, Verona','VR','M',{d:[11,14,43]},'Mercatino di Natale in centro storico.','metà novembre–26 dicembre'],
+['vr-natale','Mercatino di Natale','Piazza dei Signori, Verona','VR','M',{d:[11,20,38]},'Mercatino di Natale in centro storico.','20 nov–27 dic 2026 (18ª ed.)'],
 ['vr-durello','Sagra delle Castagne e del Vin Durello','San Giovanni Ilarione','VR','S',{w:[10,2,2,1]},'Castagne e Durello della Lessinia.','9–12 ott 2026'],
 ['vr-valeggio','Fiera di Valeggio','Valeggio sul Mincio','VR','M',{w:[7,1,1,1]},'Fiera d\'inizio luglio.','4–6 lug 2026'],
 ['vr-garda','Palio delle Contrade','Garda','VR','F',{d:[8,15,1],x:1},'Regata delle contrade a Ferragosto.','15 agosto'],
@@ -210,6 +215,11 @@ const EVENTI = [
 ['vr-melotti','Motoraduno Riso Melotti','Isola della Scala','VR','A',{w:[8,-1,0,0]},'Motoraduno con risotto nella terra del Vialone Nano.','30 ago 2026 (27ª ed.)'],
 ['vr-cerea','Passione Auto Moto Ricambi','Cerea','VR','A',{w:[9,1,1,0]},'Mostra scambio di auto, moto e ricambi.','5–6 set 2026'],
 ['vr-polenta-vigasio','Festa della Polenta','Vigasio','VR','S',{d:[10,15,25]},'Polenta in tutte le versioni per quattro settimane d\'autunno.','15 ott–8 nov 2026'],
+['vr-mandorlato','Festa del Mandorlato','Cologna Veneta','VR','S',{d:[12,6,3],q:'attorno all\'Immacolata, con apertura anche a fine novembre'},'Il mandorlato di Cologna Veneta tra stand, degustazioni e spettacoli in piazza.','29 nov e 6–8 dic 2026 (42ª ed.)'],
+['vr-bogoni','Antica Fiera dei Bogoni','Sant\'Andrea, Badia Calavena','VR','S',{w:[12,1,2,0]},'Lumache (bogoni) in cucina e tradizioni della Lessinia per la fiera di Sant\'Andrea.','4–6 dic 2026'],
+['vr-santa-lucia','Antica Fiera di Santa Lucia','Piazza Bra, Verona','VR','M',{d:[12,10,4],x:1},'I banchi di Santa Lucia con dolci, giocattoli e idee regalo in Piazza Bra.','10–13 dic 2026'],
+['vr-sanbiagio-bovolone','Fiera Agricola di San Biagio','Bovolone','VR','M',{d:[1,31,4]},'Antica fiera agricola e agroalimentare con macchine agricole, sapori e luna park.','31 gen–3 feb 2026 (747ª ed.)'],
+['vr-sanvalentino-bussolengo','Fiera di San Valentino','Bussolengo','VR','M',{d:[2,12,5]},'Fiera del patrono con luna park, trippa e programma culturale.','12–16 feb 2026 (315ª ed.)'],
 
 /* ---------------- ROVIGO ---------------- */
 ['ro-riso','Festa del Riso','Porto Tolle','RO','S',{w:[9,3,3,0]},'Riso del Delta del Po IGP.','17–20 set 2026'],
