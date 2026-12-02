@@ -11,7 +11,7 @@ const GS=['dom','lun','mar','mer','gio','ven','sab'];
 const GL=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const ORD={1:'primo',2:'secondo',3:'terzo',4:'quarto',5:'quinto','-1':'ultimo'};
 const ORDF={1:'prima',2:'seconda',3:'terza',4:'quarta',5:'quinta','-1':'ultima'};
-const TIPI={S:'Sagra / fiera',F:'Festa e ricorrenza',G:'Grande evento',A:'Auto e moto',N:'Serata',W:'Dai siti',C:'Cult',K:'Concerto'};
+const TIPI={S:'Sagra / fiera',F:'Festa e ricorrenza',G:'Grande evento',A:'Auto e moto',N:'Serata',W:'Dai siti',C:'Cult',K:'Concerto',Z:'Montagna'};
 const TIPIP={S:'Sagre e fiere',F:'Feste',G:'Grandi eventi',A:'Auto e moto'};
 const DAY=864e5;
 const pad=n=>String(n).padStart(2,'0');
@@ -46,7 +46,9 @@ const P={
  trash:'<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/>',
  refresh:'<path d="M20 11a8 8 0 1 0-2 5.3M20 4v7h-7"/>',
  grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
- list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0"/>'
+ list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0"/>',
+ mount:'<path d="m2 20 7-12 4 6 3-4 6 10z"/><path d="m7.5 10.5 1.5 1 1.5-1"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'
 };
 const ic=(n,s)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${s?` style="${s}"`:''} aria-hidden="true">${P[n]}</svg>`;
 
@@ -151,7 +153,7 @@ function nightFisse(trovate){
 }
 /* tutte le cose da fare in un unico formato: ev (ricorrenze), web (trovati sui siti), night (serate) */
 const itEv=o=>({k:'ev',id:o.ev.id,n:o.ev.n,c:o.ev.c,p:o.ev.p,t:o.ev.t,s:o.s,e:o.e,d:o.ev.d||'',ev:o.ev,ll:placeOf(o.ev)});
-const KT={night:'N',cult:'C',concerti:'K'};
+const KT={night:'N',cult:'C',concerti:'K',montagna:'Z'};
 const itRaw=(p,k)=>({k,id:p.id,n:p.n,c:p.c||'',p:p.p||'',t:KT[k]||'W',s:parseIso(p.s),e:parseIso(p.e),d:p.d||'',url:p.url,h:p.h||'',v:p.v||'',pr:p.pr||'',ll:p.ll||LUOGHI[(p.c||'')+'|'+(p.p||'')]||null,raw:p});
 function nightItems(){
   const trovate=(PROP.eventi||[]).filter(p=>p.t==='N'&&!junk(p)&&p.e>=iso(TODAY));
@@ -163,6 +165,10 @@ const sezItems=(t,k)=>(PROP.eventi||[]).filter(p=>p.t===t&&!junk(p)&&p.e>=iso(TO
 const cultItems=()=>sezItems('C','cult');
 const artistaDi=it=>{const t=' '+norm(it.n+' '+(it.d||''))+' ';return st.artisti.find(a=>{const n=norm(a);return n&&t.includes(' '+n+' ')})||''};
 const concertiItems=()=>sezItems('K','concerti').map(x=>Object.assign(x,{art:artistaDi(x)}));
+/* Montagna: après-ski e DJ set vicino agli impianti (montagna.js) */
+const MONT=(typeof MONTAGNA!=='undefined'&&MONTAGNA)||{eventi:[],locali:[]};
+const montagnaItems=()=>(MONT.eventi||[]).filter(p=>p.e>=iso(TODAY)).map(p=>Object.assign(itRaw(p,'montagna'),{reg:p.reg,area:p.area,top:p.top}));
+const PROVM={BL:'Belluno',VI:'Vicenza',TN:'Trento'};
 const guessT=x=>{const t=norm(x.n+' '+(x.d||''));return /auto|moto|motor|rally|raduno/.test(t)?'A':/concert|mostra|museo|teatro|spettacol|festival|cinema|commedia|musical/.test(t)?'G':/sagra|fiera|mercat|degust|gastronom|vino|castagn|polenta|baccala/.test(t)?'S':/festa|palio|carneval|patrono|tradizion/.test(t)?'F':'G'};
 const extraD=x=>[x.d,x.v&&'Dove: '+x.v,x.h&&'Ore '+x.h,x.pr&&'Ingresso: '+x.pr].filter(Boolean).join(' · ');
 const inRange=(it,a,b)=>it.e>=a&&it.s<=b;
@@ -173,6 +179,7 @@ function itemsBetween(a,b,kinds,evList){
   if(kinds.night)out=out.concat(nightItems().filter(x=>inRange(x,a,b)));
   if(kinds.cult)out=out.concat(cultItems().filter(x=>inRange(x,a,b)));
   if(kinds.concerti)out=out.concat(concertiItems().filter(x=>inRange(x,a,b)));
+  if(kinds.montagna)out=out.concat(montagnaItems().filter(x=>inRange(x,a,b)));
   return out.sort((x,y)=>x.s-y.s||x.n.localeCompare(y.n,'it'));
 }
 function weekendRange(){const g=TODAY.getDay();const fri=g===0?add(TODAY,-2):g===6?add(TODAY,-1):add(TODAY,5-g);return {s:g===0?TODAY:fri<TODAY?TODAY:fri,e:add(fri,2)}}
@@ -252,10 +259,13 @@ function parse(text){
   const cult=has(/ (teatr\w*|spettacol\w*|gospel|musical|balletto|lirica|opera|classica|commedia|cabaret|cultura|cult) /);
   const conc=has(/ (concert\w*|live|cantant\w*|tour|musica) /)||st.artisti.some(a=>{const n=norm(a);return n&&t.includes(' '+n+' ')});
   if(big)T.push('G');
-  if((cult||conc)&&!T.filter(x=>x!=='G').length&&!night)Q.kinds={cult:cult,concerti:conc};
+  const mont=has(/ (montagna|montagne|apres|apresski|apre|ski|sci|sciare|sciata|neve|piste|pista|baita|baite|rifugio|rifugi|chalet|dolomiti|impianti|trentino|cortina|campiglio|asiago) /);
+  if(mont)Q.mreg=has(/ (trentino|trento|campiglio|fassa|val di sole|tonale|paganella) /)?'Trentino':has(/ (veneto|belluno|bellunese|cortina|asiago|civetta|zoldo) /)?'Veneto':null;
+  if(mont&&!T.filter(x=>x!=='G').length){Q.kinds={montagna:1};Q.mont=1}
+  else if((cult||conc)&&!T.filter(x=>x!=='G').length&&!night)Q.kinds={cult:cult,concerti:conc};
   else if(night&&!T.length)Q.kinds={night:1};
   else if(T.length)Q.kinds={ev:1,web:big,night:night,cult:cult,concerti:conc};
-  else Q.kinds={ev:1,web:1,night:1,cult:1,concerti:1};
+  else Q.kinds={ev:1,web:1,night:1,cult:1,concerti:1,montagna:1};
   Q.tipi=T.length?T:null;
   const bw=[];
   if(has(/ (concert\w*|musica|live) /))bw.push('concert|live|musica|band|orchestra|jazz|coro|tour|dj|cantautor');
@@ -274,7 +284,7 @@ function parse(text){
   /* parole chiave rimaste (baccalà, zucca, castagne…) */
   const used=new Set(Object.keys(PROVN).concat(Object.keys(GIORNI),MESIN));
   if(pl)norm(pl.name).split(' ').forEach(w=>used.add(w));
-  Q.words=t.trim().split(' ').filter(w=>w.length>=4&&!STOP.has(w)&&!used.has(w)&&!/^\d+$/.test(w)&&!/^(sagr|fest|seral|seral|discot|serat|mangi|ricorr|concert|spettac|aperit)/.test(w));
+  Q.words=t.trim().split(' ').filter(w=>w.length>=4&&!STOP.has(w)&&!used.has(w)&&!/^\d+$/.test(w)&&!/^(sagr|fest|seral|seral|discot|serat|mangi|ricorr|concert|spettac|aperit|montagn|apres|apre|scia|neve|pist|baita|baite|rifug|chalet|dolomit|impiant|trentin)/.test(w));
   return Q;
 }
 function getPos(){
@@ -294,14 +304,15 @@ async function answer(text){
   }
   let center=Q.center,note='';
   if(Q.geo){const ll=await getPos();if(ll){center={ll,nome:'te'};st.centro={ll,nome:'la tua posizione'};save()}else{center=st.centro?{ll:st.centro.ll,nome:st.centro.nome}:{ll:[45.407,11.876],nome:'Padova'};note=`Non riesco a sapere dove sei, quindi cerco vicino a ${esc(center.nome)}.`}}
-  const range=Q.range||{s:TODAY,e:add(TODAY,13)};
-  const label=Q.label||'nelle prossime due settimane';
+  const range=Q.range||(Q.mont?{s:TODAY,e:add(TODAY,45)}:{s:TODAY,e:add(TODAY,13)});
+  const label=Q.label||(Q.mont?'nelle prossime settimane':'nelle prossime due settimane');
   const per='per '+({'nelle prossime due settimane':'le prossime due settimane','nei prossimi 7 giorni':'i prossimi 7 giorni','nel weekend':'il weekend','nel prossimo mese':'il prossimo mese'}[label]||label.replace(/^a /,''));
   const filt=(list)=>{
     let L=list;
     if(Q.tipi)L=L.filter(x=>x.k!=='ev'||Q.tipi.includes(x.t));
     if(Q.webRe)L=L.filter(x=>x.k!=='web'||Q.webRe.test(norm(x.n+' '+x.d)));
     if(Q.prov)L=L.filter(x=>x.p===Q.prov);
+    if(Q.mreg)L=L.filter(x=>x.k!=='montagna'||x.reg===Q.mreg);
     if(center){L=L.map(x=>{if(!x.ll)return norm(x.c).includes(norm(center.nome))?Object.assign(x,{km:0}):null;return Object.assign(x,{km:km(center.ll,x.ll)})}).filter(x=>x&&x.km<=(Q.radius||25))}
     return L;
   };
@@ -319,22 +330,25 @@ async function answer(text){
   }
   const st0=x=>x.s<range.s?1:0;
   all.sort((a,b)=>st0(a)-st0(b)||a.s-b.s||(center?a.km-b.km:0)||(a.k==='night'?-1:0));
-  const dove=center?(center.nome==='te'?' vicino a te':' vicino a '+esc(center.nome))+` (entro ${Q.radius||25} km)`:Q.prov?' in provincia di '+PROVINCE[Q.prov]:'';
+  const dove=Q.mreg&&!center?' in '+Q.mreg:center?(center.nome==='te'?' vicino a te':' vicino a '+esc(center.nome))+` (entro ${Q.radius||25} km)`:Q.prov?' in provincia di '+PROVINCE[Q.prov]:'';
   if(!all.length){
     /* niente: provo ad allargare */
     const after=filt(itemsBetween(add(range.e,1),add(range.e,21),Q.kinds));
+    if(Q.mont&&!after.length)return {html:`<p>${cap(per)}${dove} non ho trovato après-ski con una data.</p><p>Guarda la sezione <b>Montagna</b>: ci sono i locali con DJ tutta la stagione.</p>`};
     if(after.length)return {html:`<p>${note?note+' ':''}${cap(per)}${dove} non ho trovato niente 😕</p><p>Ma poco dopo c'è qualcosa:</p>`,items:after};
     return {html:`<p>${note?note+' ':''}${cap(per)}${dove} non ho trovato niente.</p><p>Prova ad allargare la zona (es. «entro 50 km») o a cambiare giorno.</p>`};
   }
-  const n={ev:0,web:0,night:0,cult:0,concerti:0};all.forEach(x=>n[x.k]++);
+  const n={ev:0,web:0,night:0,cult:0,concerti:0,montagna:0};all.forEach(x=>n[x.k]++);
   const parts=[];
+  if(n.montagna)parts.push(n.montagna+(n.montagna===1?' après-ski in montagna':' après-ski in montagna'));
   if(n.concerti)parts.push(n.concerti+(n.concerti===1?' concerto':' concerti'));
   if(n.cult)parts.push(n.cult+(n.cult===1?' spettacolo':' spettacoli'));
   if(n.night)parts.push(n.night+(n.night===1?' serata':' serate'));
   if(n.ev)parts.push(n.ev+(Q.tipi&&Q.tipi.length===1&&Q.tipi[0]==='S'?(n.ev===1?' sagra':' sagre'):(n.ev===1?' evento':' eventi')));
   if(n.web)parts.push(n.web+(n.web===1?' evento dai siti':' eventi dai siti'));
   const head=kw||`${cap(label)}${dove} ho trovato ${parts.join(', ').replace(/, ([^,]*)$/,' e $1')}.`;
-  return {html:`${note?`<p>${note}</p>`:''}<p>${head}</p>`,items:all,dist:!!center};
+  const piu=Q.mont?'<p>Nella sezione <b>Montagna</b> trovi anche i locali con DJ tutta la stagione.</p>':'';
+  return {html:`${note?`<p>${note}</p>`:''}<p>${head}</p>${piu}`,items:all,dist:!!center};
 }
 
 let THREAD=[];let ansSeq=0;const ANS={};
@@ -369,12 +383,13 @@ function vChiedi(){
   const nNight=nightItems().filter(x=>x.s<=add(TODAY,6)).length;
   const nWeb=pending().length;
   const nConc=concertiItems().filter(x=>x.s<=add(TODAY,30)).length,nCult=cultItems().filter(x=>x.s<=add(TODAY,13)).length;
+  const nMont=montagnaItems().filter(x=>x.s<=add(TODAY,30)).length;
   let h=`<div class="view">`;
   h+=empty?`<div class="hero"><h2>Che si fa ${greet()}</h2><p>Chiedimi cosa ti va di fare e ti dico dove andare.</p></div>`:'';
   h+=`<form class="ask glass" id="askForm" autocomplete="off"><textarea id="askIn" rows="1" placeholder="Es. stasera discoteca…" aria-label="Fai una domanda"></textarea>
     ${('webkitSpeechRecognition' in window||'SpeechRecognition' in window)?`<button type="button" class="send mic" data-act="mic" aria-label="Parla">${ic('mic')}</button>`:''}
     <button class="send go" aria-label="Chiedi">${ic('send')}</button></form>`;
-  const sugg=[['Stasera','cosa si fa stasera'],['Domani','cosa c\'è domani'],['Weekend','cosa c\'è questo weekend'],['Vicino a me','cosa c\'è vicino a me questo weekend'],['Discoteca','stasera discoteca'],['Sagre','sagre questo weekend'],['Concerti','concerti questo mese'],['Teatro','teatro e spettacoli questa settimana'],['Auto e moto','raduni auto e moto questo mese']];
+  const sugg=[['Stasera','cosa si fa stasera'],['Domani','cosa c\'è domani'],['Weekend','cosa c\'è questo weekend'],['Vicino a me','cosa c\'è vicino a me questo weekend'],['Discoteca','stasera discoteca'],['Sagre','sagre questo weekend'],['Concerti','concerti questo mese'],['Teatro','teatro e spettacoli questa settimana'],['Après-ski','après-ski in montagna'],['Auto e moto','raduni auto e moto questo mese']];
   h+=`<div class="chips">${sugg.map(([l,qq])=>`<button class="chip glass" data-act="ask" data-q="${esc(qq)}">${l}</button>`).join('')}</div>`;
   if(empty){
     h+=`<div class="lbl">In breve</div><div class="tiles">
@@ -383,7 +398,8 @@ function vChiedi(){
       <button class="tile glass" data-act="ask" data-q="serate in discoteca questa settimana" style="--tc:var(--t-N)"><b>${nNight}</b><span>Serate</span><small>nei prossimi 7 giorni</small></button>
       <button class="tile glass" data-act="go" data-v="concerti" style="--tc:var(--t-K)"><b>${nConc}</b><span>Concerti</span><small>nei prossimi 30 giorni</small></button>
       <button class="tile glass" data-act="go" data-v="cult" style="--tc:var(--t-C)"><b>${nCult}</b><span>Cult</span><small>teatro e spettacoli in 2 settimane</small></button>
-      <button class="tile glass" data-act="ask" data-q="cosa c'è vicino a me questa settimana" style="--tc:var(--t-W)"><b>${ic('locate','width:28px;height:28px')}</b><span>Vicino a te</span><small>entro 25 km</small></button></div>`;
+      <button class="tile glass" data-act="ask" data-q="cosa c'è vicino a me questa settimana" style="--tc:var(--t-W)"><b>${ic('locate','width:28px;height:28px')}</b><span>Vicino a te</span><small>entro 25 km</small></button>
+      <button class="tile glass wide" data-act="go" data-v="montagna" style="--tc:var(--t-Z)"><b>${nMont}</b><span>Montagna · Après-ski</span><small>DJ set sulle piste in Veneto e Trentino, prossimi 30 giorni</small></button></div>`;
     if(nWeb)h+=`<button class="banner glass" data-act="prop"><b>${nWeb}</b><span>Nuovi eventi dai tuoi siti<small>tocca per controllarli e aggiungerli</small></span>${ic('globe','width:22px;height:22px')}</button>`;
   }else{
     h+=`<div class="lbl">La tua ricerca <button data-act="clear">Nuova chat</button></div><div class="thread">`;
@@ -397,14 +413,15 @@ function vChiedi(){
    AGENDA
    ===================================================================== */
 function vAgenda(){
-  const night=V.sez==='night',altra=V.sez==='cult'||V.sez==='concerti',solo=night||altra;
+  const night=V.sez==='night',mont=V.sez==='montagna',altra=V.sez==='cult'||V.sez==='concerti',solo=night||altra||mont;
   const list=EV.filter(passes);
   const nf=(st.prov!=='tutte'?1:0)+st.tipi.length;
-  let h=`<div class="view"><div class="seg glass">${[['sagre','Sagre'],['cult','Cult'],['concerti','Concerti'],['night','Night']].map(([k,l])=>`<button data-act="sez" data-v="${k}" aria-pressed="${(V.sez||'sagre')===k}">${l}</button>`).join('')}</div>`;
-  h+=`<div class="bar"><label class="search glass">${ic('search','width:18px;height:18px;color:var(--mut)')}<input id="q" type="search" value="${esc(q)}" placeholder="${night?'Halloween, latino, locale…':V.sez==='cult'?'Teatro, gospel, Fenice…':V.sez==='concerti'?'Artista, Arena, Geox…':'Baccalà, Arquà, palio…'}"></label>
+  let h=`<div class="view"><div class="seg glass">${[['sagre','Sagre'],['cult','Cult'],['concerti','Concerti'],['night','Night'],['montagna','Montagna']].map(([k,l])=>`<button data-act="sez" data-v="${k}" aria-pressed="${(V.sez||'sagre')===k}">${l}</button>`).join('')}</div>`;
+  h+=`<div class="bar"><label class="search glass">${ic('search','width:18px;height:18px;color:var(--mut)')}<input id="q" type="search" value="${esc(q)}" placeholder="${mont?'Cortina, Campiglio, chalet…':night?'Halloween, latino, locale…':V.sez==='cult'?'Teatro, gospel, Fenice…':V.sez==='concerti'?'Artista, Arena, Geox…':'Baccalà, Arquà, palio…'}"></label>
     ${solo?'':`<button class="fbtn glass" data-act="filters">${ic('filter','width:18px;height:18px')}${nf?`<em>${nf}</em>`:''}</button>
     <button class="fbtn glass" data-act="mode" aria-label="${V.mode==='mese'?'Vista lista':'Vista mese'}">${ic(V.mode==='mese'?'list':'grid','width:18px;height:18px')}</button>`}</div>`;
   if(night)return h+vNight()+'</div>';
+  if(mont)return h+vMontagna()+'</div>';
   if(altra)return h+vTrovati(V.sez)+'</div>';
   if(V.mode==='mese')return h+vMese(list)+'</div>';
   /* striscia dei giorni */
@@ -479,6 +496,47 @@ function vTrovati(k){
     h+=card(p);
   }
   return h+`</div><p class="note">${conc?'Concerti presi in automatico dai siti delle arene e dei giornali locali':'Teatro, gospel e spettacoli presi in automatico dai siti'}${PROP.aggiornato?', aggiornati '+fdate(new Date(PROP.aggiornato)):''}: controlla sempre date e biglietti sul sito.</p>`;
+}
+function vMontagna(){
+  const reg=V.mreg||'tutte';
+  const ok=p=>(reg==='tutte'||p.reg===reg)&&(!q||norm(q).split(/\s+/).every(w=>norm([p.n,p.v,p.c,p.area,p.d,p.reg].join(' ')).includes(w)));
+  const all=montagnaItems().filter(ok).sort((a,b)=>a.s-b.s||a.n.localeCompare(b.n,'it'));
+  const loc=(MONT.locali||[]).filter(ok).sort((a,b)=>(b.top||0)-(a.top||0)||a.reg.localeCompare(b.reg)||a.n.localeCompare(b.n,'it'));
+  let h=`<div class="mhero glass"><b>${ic('mount','width:22px;height:22px')} Après-ski in quota</b><span>DJ set e feste vicino agli impianti in Veneto e Trentino · stagione 2026/27</span></div>`;
+  h+=`<div class="chips" style="margin-top:12px">${[['tutte','Veneto e Trentino'],['Veneto','Veneto'],['Trentino','Trentino']].map(([v,l])=>`<button class="chip glass" data-act="mreg" data-v="${v}" aria-pressed="${reg===v}">${l}</button>`).join('')}</div>`;
+  if(all.length){
+    let cur='';
+    for(const p of all){
+      const d=p.s<TODAY?TODAY:p.s,key=cap(MESI[d.getMonth()])+' '+d.getFullYear();
+      if(key!==cur){if(cur)h+='</div>';cur=key;h+=`<div class="sec">${key}</div><div class="list">`}
+      h+=card(p);
+    }
+    h+='</div>';
+  }else h+=`<div class="empty" style="margin-top:14px">Nessun après-ski con una data in arrivo${q||reg!=='tutte'?' con questi filtri':''}. Guarda i locali qui sotto.</div>`;
+  if(loc.length){
+    h+=`<div class="sec">Locali con DJ in stagione <small>${loc.length}</small></div><div class="list">`;
+    h+=loc.map(l=>`<button class="card glass" data-act="locale" data-id="${esc(l.id)}" style="--tc:var(--t-Z)">
+      <span class="date">${ic('mount','width:22px;height:22px')}<small>${esc(l.p)}</small></span>
+      <span class="cb"><span class="n">${l.top?'<span class="star">★</span> ':''}${esc(l.n)}</span><span class="w">${esc(l.c)}</span>
+      <span class="tags">${l.top?'<span class="tag t">consigliato</span>':''}<span class="tag">${esc(l.area)}</span>${l.quando?`<span class="tag">${esc(l.quando)}</span>`:''}${l.pr?`<span class="tag">${esc(l.pr)}</span>`:''}</span></span></button>`).join('');
+    h+='</div>';
+  }
+  return h+`<p class="note">Programmi presi dai siti dei comprensori e dei locali${MONT.aggiornato?', aggiornati '+fdate(parseIso(MONT.aggiornato)):''}. In montagna orari e date cambiano con il meteo: controlla sempre prima di salire.</p>`;
+}
+function openLocale(id){
+  const l=(MONT.locali||[]).find(x=>x.id===id);if(!l)return;
+  const mq=l.ll?l.ll.join(','):l.n+', '+l.c;
+  openSheet(`<h2>${esc(l.n)}</h2><p class="place">${esc([l.c,PROVM[l.p]||l.p,l.reg].filter(Boolean).join(' · '))}</p>
+  <div class="evhero" style="--tc:var(--t-Z)"><div class="k">Après-ski · ${esc(l.area||'')}</div><div class="d">${esc(cap(l.quando||'in stagione'))}</div>
+  ${l.pr?`<div class="s"><b>Spesa indicativa:</b> ${esc(l.pr)}</div>`:''}<div class="s">Il programma della stagione 2026/27 non è ancora uscito: controlla prima di andare.</div></div>
+  ${l.d?`<p class="desc">${esc(l.d)}</p>`:''}
+  <div class="grid">
+    ${l.url?gb('ext','Apri il sito',`href="${esc(l.url)}" target="_blank" rel="noopener"`):''}
+    ${gb('pin','Maps',`href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mq)}" target="_blank" rel="noopener"`)}
+    ${l.tel?gb('phone','Chiama',`href="tel:${esc(l.tel.replace(/\s/g,''))}"`):''}
+    ${gb('search','Eventi 2027',`href="${gsearch(l.n,'après ski dj',2027)}" target="_blank" rel="noopener"`)}
+  </div>
+  <div class="stack"><button class="btn glass" data-act="close">Chiudi</button></div>`);
 }
 function vNight(){
   let all=nightItems().sort((a,b)=>a.s-b.s||a.n.localeCompare(b.n,'it'));
@@ -610,8 +668,8 @@ const gsearch=(n,c,Y)=>'https://www.google.com/search?q='+encodeURIComponent(n+'
 const gb=(icon,label,attrs,on)=>`<${attrs.startsWith('href')?'a':'button'} class="gbtn glass${on?' on':''}" ${attrs}>${ic(icon)}${label}</${attrs.startsWith('href')?'a':'button'}>`;
 function openItem(k,id,s){
   if(k==='ev')return openEvent(id,s);
-  const it=(k==='night'?nightItems():k==='cult'?cultItems():k==='concerti'?concertiItems():webItems()).find(x=>x.id===id);if(!it)return;
-  const LBL={night:['Serata nei locali','Preso in automatico dal sito del locale: controlla orari e prezzi.'],cult:['Teatro e cultura','Preso in automatico dal sito: controlla date e biglietti.'],concerti:['Concerto','Preso in automatico dal sito: controlla date e biglietti.']}[k];
+  const it=(k==='night'?nightItems():k==='cult'?cultItems():k==='concerti'?concertiItems():k==='montagna'?montagnaItems():webItems()).find(x=>x.id===id);if(!it)return;
+  const LBL={night:['Serata nei locali','Preso in automatico dal sito del locale: controlla orari e prezzi.'],cult:['Teatro e cultura','Preso in automatico dal sito: controlla date e biglietti.'],concerti:['Concerto','Preso in automatico dal sito: controlla date e biglietti.'],montagna:['Après-ski in montagna'+(it.area?' · '+it.area:''),'In montagna orari e programmi cambiano con il meteo: controlla sul sito prima di salire.']}[k];
   openSheet(`<h2>${esc(it.n)}</h2><p class="place">${esc([it.v,it.c,it.p&&(PROVINCE[it.p]||it.p)].filter(Boolean).filter((x,i,A)=>A.indexOf(x)===i).join(' · '))}</p>
   <div class="evhero" style="--tc:var(--t-${it.t})"><div class="k">${LBL?LBL[0]:'Trovato sui tuoi siti'}</div><div class="d">${frange(it.s,it.e)}${it.h?' · ore '+esc(it.h):''}</div>${it.pr?`<div class="s"><b>Ingresso:</b> ${esc(it.pr)}</div>`:''}
   <div class="s">${LBL?LBL[1]:'Trovato dallo scanner: controlla sul sito prima di andare.'}</div></div>
@@ -619,7 +677,7 @@ function openItem(k,id,s){
   <div class="grid">
     ${it.url?gb('ext','Apri il sito',`href="${esc(it.url)}" target="_blank" rel="noopener"`):''}
     ${gb('google','Google Calendar',`href="${gcal(it.n,it.c,it.p,it.url,it.s,it.e)}" target="_blank" rel="noopener"`)}
-    ${it.c?gb('pin','Maps',`href="${maps(it.c,it.p)}" target="_blank" rel="noopener"`):''}
+    ${it.c?gb('pin','Maps',`href="${k==='montagna'&&it.ll?'https://www.google.com/maps/search/?api=1&query='+it.ll.join(','):maps(it.c,it.p)}" target="_blank" rel="noopener"`):''}
   </div>
   <div class="stack">${k==='web'?`<button class="btn pri" data-act="propAdd" data-id="${esc(it.id)}">Aggiungi ai miei eventi</button><button class="btn glass" data-act="propIgn" data-id="${esc(it.id)}">Non mi interessa</button>`:''}
   <button class="btn glass" data-act="close">Chiudi</button></div>`);
@@ -784,6 +842,8 @@ document.addEventListener('click',e=>{
   case 'sez':V.sez=v;q='';save();render();break;
   case 'go':V.view='agenda';V.sez=v;q='';save();render();window.scrollTo(0,0);break;
   case 'tprov':V.tprov=v;save();render();break;
+  case 'mreg':V.mreg=v;save();render();break;
+  case 'locale':openLocale(id);break;
   case 'soloMiei':st.soloMiei=!st.soloMiei;save();render();break;
   case 'artDel':st.artisti=st.artisti.filter(x=>x!==v);save();render();toast('Tolto: '+v);break;
   case 'day':V.day=V.day===v?null:v;save();render();break;
