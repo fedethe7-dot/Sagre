@@ -7,7 +7,7 @@
   var C = window.Capacitor;
   var NATIVA = !!(C && C.isNativePlatform && C.isNativePlatform());
   var REMOTO = 'https://fedethe7-dot.github.io/Sagre/';
-  var DATI = ['eventi.js', 'luoghi.js', 'proposte.js'];
+  var DATI = ['eventi.js', 'luoghi.js', 'proposte.js', 'montagna.js'];
   window.CITYLIFE = { nativa: NATIVA, origine: {} };
 
   function locale(f) {

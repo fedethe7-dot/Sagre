@@ -4,14 +4,14 @@
   --bg:#07080D; --ink:#F4F5FA; --ink2:#B9BDD0; --mut:#7C8199;
   --glass:rgba(255,255,255,.06); --glass2:rgba(255,255,255,.10); --edge:rgba(255,255,255,.12);
   --blur:18px; --r:22px; --fs:16px; --spd:1;
-  --t-N:#F472B6; --t-C:#22D3EE; --t-K:#C084FC; --t-S:#FB923C; --t-F:#A78BFA; --t-G:#60A5FA; --t-A:#F87171; --t-W:#34D399;
+  --t-N:#F472B6; --t-C:#22D3EE; --t-K:#C084FC; --t-S:#FB923C; --t-F:#A78BFA; --t-G:#60A5FA; --t-A:#F87171; --t-W:#34D399; --t-Z:#38BDF8;
   --f-d:"Sora",system-ui,sans-serif; --f-b:"Manrope",system-ui,sans-serif;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
   --bg:#EEF0F7; --ink:#14162A; --ink2:#3D4260; --mut:#6A6F8C;
   --glass:rgba(255,255,255,.62); --glass2:rgba(255,255,255,.85); --edge:rgba(20,22,42,.10);
-  --t-N:#DB2777; --t-C:#0E7490; --t-K:#7E22CE; --t-S:#EA580C; --t-F:#7C3AED; --t-G:#2563EB; --t-A:#DC2626; --t-W:#059669;
+  --t-N:#DB2777; --t-C:#0E7490; --t-K:#7E22CE; --t-S:#EA580C; --t-F:#7C3AED; --t-G:#2563EB; --t-A:#DC2626; --t-W:#059669; --t-Z:#0369A1;
   color-scheme:light;
 }
 :root[data-glass="off"]{--blur:0px;--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.12)}
@@ -116,8 +116,8 @@ main{padding:0 16px calc(110px + env(safe-area-inset-bottom,0px));max-width:680p
 .more{align-self:flex-start;padding:9px 14px;border-radius:99px;font-weight:700;font-size:.88rem;color:var(--acc)}
 
 /* ---------- agenda ---------- */
-.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:18px;margin:8px 0 12px}
-.seg button{padding:10px 4px;font-size:.92rem;border-radius:14px;font-weight:800;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;border-radius:18px;margin:8px 0 12px}
+.seg button{padding:10px 2px;font-size:.8rem;border-radius:14px;font-weight:800;color:var(--mut)}
 .seg button[aria-pressed="true"]{background:var(--glass2);color:var(--ink);box-shadow:0 2px 10px -4px rgba(0,0,0,.4)}
 .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px 8px;scroll-snap-type:x proximity}
 .days::-webkit-scrollbar{display:none}
@@ -233,3 +233,9 @@ select.in option{color:#111}
 .art-add{display:flex;gap:8px;margin-top:12px}
 .art-add input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:inherit}
 .art-add .send{width:44px;height:44px;flex:none;font-size:1.4rem;font-weight:800}
+
+/* Montagna */
+.tile.wide{grid-column:1/-1;min-height:0}
+.mhero{border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(135deg,color-mix(in srgb,var(--t-Z) 26%,transparent),transparent)}
+.mhero b{display:flex;align-items:center;gap:8px;font-size:1.05rem;color:var(--ink)}
+.mhero span{color:var(--mut);font-size:.88rem}
