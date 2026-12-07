@@ -96,6 +96,7 @@ const EVENTI = [
 ['pd-motodays','Padova Moto Days','Piazzola sul Brenta','PD','A',{w:[3,1,1,0]},'Espositori, motoclub, novità, show e corsi di guida sicura all\'Ex Jutificio.','28 feb–1 mar 2026'],
 ['pd-urlo','Urlo Furyoso','Carmignano di Brenta','PD','A',{w:[9,1,2,-1]},'Motoraduno di inizio settembre.','4–5 set 2026 (20ª ed.)'],
 ['pd-oriente','Festival dell\'Oriente','Fiera di Padova','PD','G',{w:[12,1,1,7],q:'i due weekend di inizio dicembre, ponte dell\'Immacolata compreso'},'Spettacoli, aree culturali, bazar e cucina di Giappone, India, Cina, Tibet, Corea e altri paesi asiatici.','5–8 e 12–13 dic 2026'],
+['pd-motori-pulsanti','Motori Pulsanti','Abano Terme','PD','A',{w:[1,3,0,0]},'Raduno multimarca statico di auto ad Abano Terme, a gennaio.','17 gen 2027 (3ª ed.)'],
 ['pd-befana-psn','Falò Epifanico e Festa della Befana','Ponte San Nicolò','PD','F',{d:[1,6,1],x:1},'Il tradizionale falò della Befana, ogni anno all\'Epifania.','6 gennaio, ogni anno'],
 ['pd-abano-halloween','Abano Street Halloween','Abano Terme','PD','F',{d:[10,30,3]},'Halloween in strada ad Abano con maschere, musica e animazione nel centro.','30 ott–1 nov 2026'],
 ['pd-contarini-vino','Villa Contarini in Vino','Villa Contarini, Piazzola sul Brenta','PD','S',{w:[10,4,1,0]},'Degustazioni di vini e sapori d\'autunno nella villa palladiana.','24–25 ott 2026'],
@@ -126,6 +127,7 @@ const EVENTI = [
 ['ve-concordia','Fiera di Santo Stefano','Concordia Sagittaria','VE','M',{d:[7,31,5]},'Fiera storica d\'inizio agosto.','31 lug–4 ago 2026'],
 ['ve-baccala-robegano','Festa del Baccalà','Robegano, Salzano','VE','S',{d:[9,18,17]},'Baccalà tra settembre e ottobre.','18 set–4 ott 2026'],
 ['ve-merla','Festa della Merla','Loncon, Annone Veneto','VE','F',{d:[1,29,3],x:1},'I giorni della merla, gli ultimi di gennaio.','29–31 gennaio'],
+['ve-festa-ruota','Festa della Ruota','Camponogara','VE','A',{w:[12,2,0,0]},'Raduno di auto e moto, edizione natalizia, con esposizione e ritrovo in paese.','13 dic 2026 (7ª ed. Christmas Edition)'],
 ['ve-lagunare','Motoraduno Lagunare','Cavallino-Treporti','VE','A',{w:[5,-1,1,0]},'Motoraduno sul litorale di fine maggio.','30–31 mag 2026 (23ª ed.)'],
 ['ve-rallyscorze','Rally Città di Scorzè','Scorzè','VE','A',{w:[8,1,1,0]},'Rally della Coppa Rally di Zona.','2 ago 2026'],
 ['ve-caorle-scambio','Mostra scambio auto, moto e cicli d\'epoca','Caorle','VE','A',{w:[9,-1,1,0]},'Mostra mercato e scambio di veicoli d\'epoca e ricambi.','26–27 set 2026'],
@@ -194,6 +196,7 @@ const EVENTI = [
 ['tv-olio-villa','Olio in Villa','Maser','TV','S',{w:[11,-1,0,0]},'Festa dell\'olio novello nella cornice di Maser.','29 nov 2026'],
 ['tv-marroni-combai','Festa dei Marroni di Combai','Combai, Miane','TV','S',{d:[10,9,24]},'Marroni di Combai IGP nei weekend d\'autunno.','9 ott–1 nov 2026'],
 ['tv-santa-lucia-fiere','Fiere di Santa Lucia','Santa Lucia di Piave','TV','M',{w:[12,2,1,1]},'Fiera millenaria dell\'agricoltura nel polo fieristico ai piedi delle colline del Prosecco: macchine, innovazione e prodotti agricoli.','12–14 dic 2026 (1366ª ed.)'],
+['tv-natale-sport-team','Raduno di Natale Sport Team della Marca','Pieve di Soligo','TV','A',{w:[12,3,0,0]},'Raduno dinamico di auto sportive la terza domenica prima di Natale, con partenza al mattino.','20 dic 2026 (19ª ed.)'],
 
 /* ---------------- VERONA ---------------- */
 ['vr-vinitaly','Vinitaly','Fiera di Verona','VR','G',{d:[4,12,4]},'Il salone internazionale dei vini e distillati.','aprile, date indicative'],
@@ -232,6 +235,8 @@ const EVENTI = [
 ['ro-occhiobello-lorenzo','Sagra di San Lorenzo','Occhiobello','RO','S',{d:[8,8,7]},'Sagra di San Lorenzo con cucina tipica e serate in piazza.','8–14 ago 2026'],
 ['ro-ceneselli-bigul','I Bigul al Torch','Ceneselli','RO','S',{d:[8,21,5]},'Festa dei bigoli al torchio a fine agosto.','21–25 ago 2026'],
 ['ro-fiera-ottobre','Fiera d\'Ottobre','Rovigo','RO','M',{d:[10,24,4]},'Fiera d\'ottobre di Rovigo con bancarelle e luna park.','24–27 ott 2026'],
+['ro-grano-villamarzana','Festa del Grano','Villamarzana','RO','S',{w:[7,2,9,0]},'Mostra del grano, trebbiatura con macchine d\'epoca, musica dal vivo, pista da ballo e stand con polenta, insaccati e fasoi in potacin.','3–12 lug 2026 (36ª ed.)'],
+['ro-ceneselli-fiera-set','Fiera di Settembre','Ceneselli','RO','M',{w:[9,3,0,0]},'Fiera tradizionale secolare nel centro storico: banchi, esposizioni, stand gastronomici e festa di paese, la terza domenica di settembre.','20 set 2026 (229ª ed.)'],
 
 /* ---------------- BELLUNO ---------------- */
 ['bl-feltre','Palio di Feltre','Feltre','BL','F',{w:[8,1]},'Palio dei quattro quartieri e rievocazione rinascimentale.','31 lug–2 ago 2026'],
@@ -241,6 +246,7 @@ const EVENTI = [
 ['bl-castagna','Festa della Castagna','Pedavena','BL','S',{w:[10,1,0,21]},'Castagne nei weekend d\'ottobre.','4–25 ott 2026'],
 ['bl-polpet','Polpet la Sagra','Polpet, Sedico','BL','S',{d:[8,28,12]},'Sagra di fine estate.','28 ago–8 set 2026'],
 ['bl-coppadoro','Coppa d\'Oro delle Dolomiti','Cortina d\'Ampezzo','BL','A',{w:[7,3,3,0]},'Regolarità per auto storiche fino al 1971 tra i passi dolomitici, con concorso d\'eleganza.','16–19 lug 2026'],
+['bl-winterace','WinteRace Cortina','Cortina d\'Ampezzo','BL','A',{d:[3,4,3]},'Gara di regolarità invernale per auto storiche sulle strade e le piste di Cortina, a inizio marzo.','4–6 mar 2027 (14ª ed.)'],
 ['bl-gnoche','Gnoche \'N Festa','Auronzo di Cadore','BL','S',{w:[10,1,1,0]},'Festa autunnale dei gnocchi con Mateon e La Desmonteada, nelle Dolomiti venete.','3–4 ott 2026'],
 ['bl-uva-fonzaso','Festa dell\'Uva','Fonzaso','BL','S',{w:[9,-1,2,0]},'Festa dell\'uva e dei vini bellunesi.','25–27 set 2026'],
 ];
